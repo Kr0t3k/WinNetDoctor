@@ -5,9 +5,11 @@
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0067c0)
 ![License](https://img.shields.io/badge/License-MIT-107c10)
 
-**WinNet Doctor** (`v3.0.0`) is a native Windows desktop diagnostics utility built with Python and PySide6 (Qt 6) for L1/L2 IT support technicians, remote troubleshooting, and end-user PC health checks.
+**WinNet Doctor** (`v3.0.0`) is a native Windows desktop diagnostics utility built with Python and PySide6 (Qt 6) for L1/L2 IT support technicians, remote troubleshooting, and workstation health checks.
 
-It collects hardware, storage S.M.A.R.T., Windows Event Log, Wi-Fi/Ethernet, latency/jitter, DNS, port reachability, and opt-in speed test diagnostics in parallel, computes an automated health triage with a ticket-ready summary, and exports standalone HTML or JSON reports with one-click Privacy Mode redaction.
+- **Diagnoses PC & network in parallel** — collects hardware inventory, S.M.A.R.T. disk health, 48h Windows Event Logs, Wi-Fi/Ethernet, gateway-vs-ISP latency, DNS, and opt-in speed test metrics in one pass.
+- **Actionable triage, ready for tickets** — produces an explainable 0–100 health score, plain-English findings with inline **Fix now** actions, 1-click Jira/Slack summaries, and standalone HTML/JSON reports.
+- **Built for real workstations** — 10 non-destructive remediations with explicit UAC gating, zero-rescan Privacy Mode redaction, zero telemetry, and 168 automated tests in CI.
 
 ---
 
@@ -42,19 +44,33 @@ It collects hardware, storage S.M.A.R.T., Windows Event Log, Wi-Fi/Ethernet, lat
 
 ## Features
 
-- **Health Overview & Automated Triage** — Weighted 0–100 health ring, plain-language severity cards (`Critical` / `Warning` / `OK`) with inline **Fix now** links, real-time 1-second telemetry sparklines (CPU + °C, RAM, GPU + °C, and every physical disk + °C), and a 1-click **Copy Summary** formatted for Jira/Slack tickets.
-- **Network & Opt-In Speed Test** — Active adapter and Wi-Fi link details via native `wlanapi.dll` (language-independent), Gateway vs. Cloudflare vs. Google latency/jitter/packet-loss isolation, raw UDP/53 DNS resolver benchmark with provider detection, hop-by-hop mini-traceroute timeline, outbound TCP port checks (`53`, `443`, GitHub, Teams), and an **opt-in** multi-stream HTTPS speed test with an animated arc speedometer and data-consumed counter.
-- **System & Hardware Deep-Dive** — CPU, GPU (with 64-bit `CurrentControlSet` VRAM detection), RAM slot-by-slot DIMM specs, Motherboard/BIOS/UEFI/Secure Boot, OS details, Power/Battery wear, logical drive usage donut, physical disk S.M.A.R.T. health breakdown, and Top 5 RAM & CPU processes with native Windows icons.
-- **Windows Event Log Inspector (Last 48h)** — Master-detail view with severity filter chips, search, and plain-English root-cause analysis for common crash, driver, disk, network, and service events.
-- **Safe 1-Click Remediations (10 Actions)** — Non-destructive L1/L2 maintenance actions grouped by category (`All`, `Recommended`, `Network`, `System`) with scan-driven `Recommended` badges, transparent monospace command previews, impact confirmations, per-card run status, and a timestamped session history console (scrubbed under Privacy Mode): `Flush DNS`, `Clear ARP & NetBIOS Cache`, `Renew DHCP`, `Quick Connectivity Re-Check`, `Open Windows Network & DNS Settings`, `Reset Winsock & TCP/IP Stack`, `Clear User Temp Files`, `Restart Windows Explorer`, `Restart Print Spooler`, and read-only `Check Windows Image Health (DISM)`. `Clear User Temp` validates `%TEMP%` strictly, ignores files modified within 24 hours, and never descends into symlinks or NTFS junctions. Elevated actions check `IsUserAnAdmin()` upfront and offer an explicit **Restart as Administrator** option.
-- **Zero-Rescan Privacy Mode & Exports** — Toggle Privacy Mode (`Ctrl+P`) at any time to redact hostnames, IPv4/IPv6 addresses, MAC/BSSID, Wi-Fi SSID, hardware serials, user profile paths, and event/ticket strings across both the live UI and exported standalone **HTML** (`Ctrl+E`) or **JSON** (`Ctrl+Shift+E`) reports.
-- **Windows 11 Fluent UI & Accessibility** — Neutral Light/Dark Fluent surfaces synchronized with Windows OS theme and native DWM titlebar, dynamic Windows accent color with guaranteed WCAG 2.1 AA contrast (`>= 4.5:1`), inline SVG vector icons, full keyboard focus rings and shortcuts (`Ctrl+1`–`6`, `Ctrl+R`, `Ctrl+T`, `Ctrl+P`, `Ctrl+E`, `Ctrl+Shift+E`, `Ctrl+Shift+C`, `F1`), and automatic respect for Windows animation settings.
+- **Health Overview & Live Telemetry** — Weighted 0–100 health ring, severity-ranked findings with **Fix now** links, 1-second Win32 sparklines (CPU/RAM/GPU/Disks + °C), and 1-click **Copy Summary**.
+- **Network & Opt-In Speed Test** — Locale-independent Wi-Fi/Ethernet metrics, gateway vs. internet latency/jitter isolation, UDP/53 DNS benchmark, mini-traceroute timeline, outbound TCP checks, and an opt-in HTTPS speed test.
+- **Hardware & Storage Deep-Dive** — CPU, GPU, slot-by-slot RAM, Motherboard/BIOS/UEFI, battery wear, logical drive donut, S.M.A.R.T. health breakdown, and Top 5 RAM/CPU processes with native app icons.
+- **Windows Event Log Inspector (48h)** — Master-detail filterable log viewer with search and plain-English root-cause analysis for common crash, driver, disk, and network errors.
+- **10 Safe One-Click Remediations** — Filterable network and system maintenance actions (DNS flush, ARP/NetBIOS, DHCP renew, Winsock/TCP-IP reset, `%TEMP%` cleanup, Explorer/Spooler restart, read-only DISM) with command previews, impact confirmations, explicit UAC prompts, and a session log.
+- **Zero-Rescan Privacy Mode & Exports** — Toggle `Ctrl+P` to mask hostnames, IPs, MAC/BSSID, Wi-Fi SSID, hardware serials, and user paths instantly across the UI, ticket summary, and escaped HTML/JSON exports.
+- **Windows 11 Fluent UI & Accessibility** — Auto Light/Dark mode with native DWM titlebar, Windows accent color with guaranteed WCAG 2.1 AA contrast (`>= 4.5:1`), full keyboard navigation, and display-paced smooth scrolling.
 
 ---
 
 ## Quick Start
 
-### Run from Source (Windows 10 / 11, Python 3.11+)
+### Download (Windows 10 / 11 x64)
+
+Grab the latest pre-built Windows release from **[GitHub Releases](https://github.com/Kr0t3k/WinNetDoctor/releases/latest)**:
+- **`WinNetDoctor-Setup-v3.0.0.exe`** — per-user Inno Setup installer (Start Menu shortcut + uninstaller, no Administrator prompt required).
+- **`WinNetDoctor-v3.0.0-win64.zip`** — fast-starting portable `--onedir` bundle (extract and run `WinNetDoctor.exe`).
+- **`SHA256SUMS.txt`** — SHA-256 checksums for verifying downloaded files:
+
+```powershell
+Get-FileHash .\WinNetDoctor-v3.0.0-win64.zip -Algorithm SHA256
+Get-Content .\SHA256SUMS.txt
+```
+
+> **Windows SmartScreen note:** Automatic Authenticode code signing via [SignPath Foundation](https://signpath.org/) is currently being set up (application submitted). Until signing is active, `v3.0.0` is an unsigned community release and Windows SmartScreen may warn on first launch — verify `SHA256SUMS.txt` against the GitHub Release or run from source below. False positives can also be reported via the [Microsoft Security Intelligence submission portal](https://www.microsoft.com/en-us/wdsi/filesubmission).
+
+### Run from Source (Python 3.11+)
 
 ```powershell
 git clone https://github.com/Kr0t3k/WinNetDoctor.git
@@ -62,55 +78,31 @@ cd WinNetDoctor
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-$env:PYTHONPATH = "src"
-python -m winnet
-```
-
-Or install in editable mode and launch via the registered entry point:
-
-```powershell
 pip install -e .
 winnet-doctor
 ```
 
-### Download Portable Bundle or Windows Installer
-
-Pre-built Windows releases are published under **GitHub Releases** (built automatically via `.github/workflows/release.yml` on tagged releases):
-- `WinNetDoctor-v3.0.0-win64.zip` — fast-starting portable `--onedir` bundle (extract and run `WinNetDoctor.exe`, no temporary self-extraction delay)
-- `WinNetDoctor-Setup-v3.0.0.exe` — per-user Inno Setup installer (Start Menu shortcut + uninstaller, no Administrator prompt required)
-- `SHA256SUMS.txt` — cryptographic SHA-256 checksums for every release file
-
-Verify integrity before running:
-
-```powershell
-Get-FileHash .\WinNetDoctor-v3.0.0-win64.zip -Algorithm SHA256
-Get-Content .\SHA256SUMS.txt
-```
-
-> **Windows SmartScreen / Antivirus note:** Official signed releases use SignPath Foundation Authenticode certificates (see [Code signing policy](#code-signing-policy) below). Community or pre-approval builds without an Authenticode certificate may trigger a SmartScreen warning on first launch — always verify `SHA256SUMS.txt` against the GitHub Release, or build locally from source. If Microsoft Defender flags a false positive, you can submit the verified release binary via the [Microsoft Security Intelligence submission portal](https://www.microsoft.com/en-us/wdsi/filesubmission).
-
-### Build Portable Bundle & Installer Locally
-
-```powershell
-pip install -r requirements-dev.txt
-pyinstaller --noconfirm --clean WinNetDoctor.spec
-# Portable bundle: dist\WinNetDoctor\WinNetDoctor.exe
-# Optional Inno Setup installer (requires Inno Setup 6):
-iscc /DAppVersion=3.0.0 packaging\installer.iss
-```
-
-### Run Tests & Linter
+### Build Locally & Run Tests
 
 ```powershell
 pip install -r requirements-dev.txt
 ruff check .
 $env:QT_QPA_PLATFORM = "offscreen"
 pytest -v
+
+# Build portable bundle (dist\WinNetDoctor\WinNetDoctor.exe) + optional Inno Setup 6 installer
+pyinstaller --noconfirm --clean WinNetDoctor.spec
+iscc /DAppVersion=3.0.0 packaging\installer.iss
 ```
 
 ---
 
 ## Architecture
+
+WinNet Doctor strictly separates its pure-Python/Win32 diagnostics engine (`src/winnet/core/`, **zero Qt imports**) from the controller-driven PySide6 Fluent UI (`src/winnet/ui/`). For the full rationale, trade-offs, and scoring model, see [docs/DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md).
+
+<details>
+<summary><strong>Project layout (expand)</strong></summary>
 
 ```text
 src/winnet/
@@ -176,6 +168,8 @@ tests/
     ├── test_theme_contrast.py  # Automated WCAG 2.1 AA contrast verification (Light/Dark + 9 accents)
     └── test_ui_smoke.py        # Public-API headless Qt tests, Privacy toggle, stray-window & private-access AST guards
 ```
+
+</details>
 
 ---
 
