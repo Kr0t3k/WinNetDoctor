@@ -15,6 +15,9 @@ Include steps to reproduce, affected Windows version, and any relevant sanitized
 Free code signing provided by [SignPath.io](https://signpath.io/), certificate by
 [SignPath Foundation](https://signpath.org/).
 
+> **Status:** Application submitted to SignPath Foundation (pending approval); `v3.0.0` is
+> currently an unsigned community build.
+
 ### Team Roles & Release Governance
 
 - **Authors / Committers & Reviewers**: [@Kr0t3k](https://github.com/Kr0t3k)

@@ -209,6 +209,7 @@ WinNet Doctor sends **zero telemetry** and never uses plain `http://`. Every HTT
 
 Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
 
+- **Status:** Application submitted to SignPath Foundation (pending approval); `v3.0.0` is currently an unsigned community build.
 - **Committers, reviewers, and approvers:** [@Kr0t3k](https://github.com/Kr0t3k)
 - **Privacy policy:** This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. See [External Network Calls & Privacy](#external-network-calls--privacy) and [SECURITY.md](SECURITY.md) for the complete host list, governance rules, and uninstall instructions.
 - **Reproducible CI builds:** Release binaries are built exclusively on GitHub-hosted runners via [`.github/workflows/release.yml`](.github/workflows/release.yml) and require manual maintainer approval before signing.
