@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "winnet-doctor"
+dynamic = ["version"]
+description = "Windows PC & network diagnostics desktop app for end users and L1/L2 IT support (PySide6)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Andrei Dragusanu" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: Microsoft :: Windows :: Windows 10",
+    "Operating System :: Microsoft :: Windows :: Windows 11",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: Information Technology",
+    "Topic :: System :: Monitoring",
+    "Topic :: System :: Networking :: Monitoring",
+]
+dependencies = ["PySide6-Essentials>=6.6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "pyinstaller>=6.6"]
+
+[project.gui-scripts]
+winnet-doctor = "winnet.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "winnet.version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+winnet = ["assets/*", "assets/pawnio/*", "core/scripts/*.ps1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "BLE", "S110", "PIE", "RUF"]
+ignore = [
+    "E501",    # long f-strings / QSS lines are formatted by hand
+    "RUF001",  # intentional typographic characters (en dash, middle dot) in UI text
+    "RUF002",
+    "RUF003",
+    "SIM105",  # contextlib.suppress is not clearer than try/except + log
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "BLE"]

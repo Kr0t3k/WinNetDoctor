@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Build output (binaries are published through GitHub Releases, never committed)
+build/
+dist/
+*.exe
+*.zip
+*.spec.bak
+
+# Local reports / logs
+reports/
+*.log
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
