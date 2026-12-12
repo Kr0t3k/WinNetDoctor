@@ -68,7 +68,7 @@ Get-FileHash .\WinNetDoctor-v3.0.0-win64.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
-> **Windows SmartScreen note:** Automatic Authenticode code signing via [SignPath Foundation](https://signpath.org/) is currently being set up (application submitted). Until signing is active, `v3.0.0` is an unsigned community release and Windows SmartScreen may warn on first launch — verify `SHA256SUMS.txt` against the GitHub Release or run from source below. False positives can also be reported via the [Microsoft Security Intelligence submission portal](https://www.microsoft.com/en-us/wdsi/filesubmission).
+> **Windows SmartScreen note:** Community releases are currently unsigned and may trigger a Windows SmartScreen warning on first launch — verify `SHA256SUMS.txt` against the GitHub Release or run from source below. If Microsoft Defender flags a false positive, you can submit the verified binary via the [Microsoft Security Intelligence submission portal](https://www.microsoft.com/en-us/wdsi/filesubmission).
 
 ### Run from Source (Python 3.11+)
 
@@ -205,14 +205,11 @@ WinNet Doctor sends **zero telemetry** and never uses plain `http://`. Every HTT
 
 ---
 
-## Code signing policy
+## Security & Release Integrity
 
-Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
-
-- **Status:** Application submitted to SignPath Foundation (pending approval); `v3.0.0` is currently an unsigned community build.
-- **Committers, reviewers, and approvers:** [@Kr0t3k](https://github.com/Kr0t3k)
-- **Privacy policy:** This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. See [External Network Calls & Privacy](#external-network-calls--privacy) and [SECURITY.md](SECURITY.md) for the complete host list, governance rules, and uninstall instructions.
-- **Reproducible CI builds:** Release binaries are built exclusively on GitHub-hosted runners via [`.github/workflows/release.yml`](.github/workflows/release.yml) and require manual maintainer approval before signing.
+- **Reproducible CI builds:** Release archives (`WinNetDoctor-v*-win64.zip`, `WinNetDoctor-Setup-v*.exe`) and `SHA256SUMS.txt` are built automatically on GitHub-hosted runners via [`.github/workflows/release.yml`](.github/workflows/release.yml).
+- **Signing status:** Community releases are currently unsigned; `.github/workflows/release.yml` includes optional Authenticode signing hooks (PFX or SignPath) gated on repository secrets.
+- **Privacy & governance:** WinNet Doctor sends zero telemetry and transfers no data unless initiated by the user — see [External Network Calls & Privacy](#external-network-calls--privacy) and [SECURITY.md](SECURITY.md) for vulnerability reporting, governance, and uninstall steps.
 
 ---
 

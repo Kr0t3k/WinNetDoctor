@@ -170,19 +170,22 @@ jobs:
         shell: pwsh
         env:
           HAS_SIGNPATH: ${{ steps.signing.outputs.signpath }}
+          HAS_PFX: ${{ steps.signing.outputs.pfx }}
         run: |
           if ($env:HAS_SIGNPATH -eq "true") {
-            $sigLine = "Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/)."
+            $sigLine = "Authenticode signed via SignPath.io."
+          } elseif ($env:HAS_PFX -eq "true") {
+            $sigLine = "Authenticode signed via CI signing certificate."
           } else {
-            $sigLine = "Unsigned community build (verify ``SHA256SUMS.txt`` before running). Official signed releases follow our [Code signing policy](https://github.com/Kr0t3k/WinNetDoctor#code-signing-policy) with [SignPath.io](https://signpath.io/) / [SignPath Foundation](https://signpath.org/)."
+            $sigLine = "Unsigned community build — verify ``SHA256SUMS.txt`` before running, or build locally from source."
           }
           @(
-            "### Verification & Code Signing Policy",
+            "### Verification & Security",
             "Verify downloaded archives against ``SHA256SUMS.txt`` using ``Get-FileHash <file> -Algorithm SHA256``.",
             "",
             $sigLine,
             "",
-            "See [SECURITY.md](https://github.com/Kr0t3k/WinNetDoctor/blob/main/SECURITY.md) for governance and privacy details."
+            "See [SECURITY.md](https://github.com/Kr0t3k/WinNetDoctor/blob/main/SECURITY.md) for release integrity and privacy details."
           ) -join "`n" | Set-Content -Path dist/RELEASE_NOTES.md -NoNewline -Encoding utf8
 
       - name: Publish release

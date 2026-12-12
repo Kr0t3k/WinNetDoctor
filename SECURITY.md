@@ -1,4 +1,4 @@
-# Security & Code Signing Policy
+# Security & Release Integrity Policy
 
 ## Supported Versions
 
@@ -10,24 +10,17 @@ Please report security issues privately using GitHub Security Advisories on this
 (`Security -> Advisories -> Report a vulnerability`) rather than opening a public issue.
 Include steps to reproduce, affected Windows version, and any relevant sanitized logs.
 
-## Code Signing Policy
+## Release Integrity & Build Governance
 
-Free code signing provided by [SignPath.io](https://signpath.io/), certificate by
-[SignPath Foundation](https://signpath.org/).
-
-> **Status:** Application submitted to SignPath Foundation (pending approval); `v3.0.0` is
-> currently an unsigned community build.
-
-### Team Roles & Release Governance
-
-- **Authors / Committers & Reviewers**: [@Kr0t3k](https://github.com/Kr0t3k)
-- **Approvers**: [@Kr0t3k](https://github.com/Kr0t3k)
-- Multi-factor authentication (MFA) is enforced on both GitHub and SignPath accounts.
-- All release artifacts are built reproducibly on GitHub-hosted runners from tagged commits via
-  [`.github/workflows/release.yml`](.github/workflows/release.yml), with manual approval required
-  for every release signing request.
-- Every pull request from external contributors is reviewed before merge, including changes to
-  CI workflows, build scripts, and packaging configuration.
+- **Maintainer:** [@Kr0t3k](https://github.com/Kr0t3k) (multi-factor authentication enabled on GitHub).
+- **Reproducible CI builds:** All release binaries (`WinNetDoctor-v*-win64.zip`,
+  `WinNetDoctor-Setup-v*.exe`) and `SHA256SUMS.txt` are built on GitHub-hosted runners from
+  tagged commits via [`.github/workflows/release.yml`](.github/workflows/release.yml).
+- **Code signing status:** Community releases are currently unsigned; verify `SHA256SUMS.txt`
+  before running or build locally from source. Optional Authenticode signing hooks are wired into
+  `release.yml` and remain safely skipped unless signing secrets are configured.
+- **Code review:** Pull requests from external contributors are reviewed before merge, including
+  changes to CI workflows, build scripts, and packaging configuration.
 
 ### Privacy & Network Behavior
 
